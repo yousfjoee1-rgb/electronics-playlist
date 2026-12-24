@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electronics Playlist | تحت الجذر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #293548;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --yt: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .player-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .now-playing {
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .now-playing h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .btn-playlist {
+      display: inline-block;
+      background: var(--yt);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .btn-playlist:hover {
+      opacity: 0.88;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .video-card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .video-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      direction: ltr;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .btn-play {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-play:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-link {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-link:hover {
+      border-color: var(--yt);
+      color: #fca5a5;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      header h1 { font-size: 1.4rem; }
+      .now-playing { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>قائمة تشغيل Electronics</h1>
+      <p>قناة تحت الجذر — مشغل مدمج وروابط مباشرة للدروس</p>
+    </header>
+
+    <section class="player-section">
+      <div class="video-wrapper">
+        <iframe
+          id="yt-player"
+          src="https://www.youtube.com/embed/eH0IfX5vBi0?rel=0"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="now-playing">
+        <h2 id="current-title">#1 Electronics for Computer Science || Chapter 1</h2>
+        <a class="btn-playlist" href="https://www.youtube.com/playlist?list=PLZEjCjHzGS_bJ-siRuqEGGxdwWpWcjIBD" target="_blank" rel="noopener noreferrer">
+          فتح القائمة الكاملة على يوتيوب
+        </a>
+      </div>
+    </section>
+
+    <main class="video-grid" id="video-list"></main>
+  </div>
+
+  <script>
+    const videos = [
+      { id: "eH0IfX5vBi0", title: "Electronics for Computer Science || Chapter 1" },
+      { id: "5r3fev6OKn4", title: "Electronics for Computer Science || Chapter 2" },
+      { id: "3QY0e0vkouY", title: "Electronics for Computer Science || Chapter 1&2" },
+      { id: "T4IHBFULHs0", title: "Electronics for Computer Science || Chapter 3 (Node Analysis)" },
+      { id: "ay-8120INCU", title: "Electronics for Computer Science || Chapter 3 (Mesh Analysis)" },
+      { id: "ohBcpDV6Z20", title: "Electronics for Computer Science || Chapter 4 (Source Transformation)" },
+      { id: "30cdyewLh5Y", title: "Electronics For Computer Science || Chapter 4 (Thevenin's Theorem)" },
+      { id: "tQ4olZwRhbw", title: "Electronics For Computer Science ll Chapter 5 (Operational Amplifier)" },
+      { id: "A0SfCWVAb70", title: "Electronics For Computer Science || Diode and its Applications" }
+    ];
+
+    const listContainer = document.getElementById("video-list");
+    const player = document.getElementById("yt-player");
+    const currentTitle = document.getElementById("current-title");
+
+    function playVideo(index) {
+      const video = videos[index];
+      player.src = `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`;
+      currentTitle.textContent = `#${index + 1} ${video.title}`;
+
+      document.querySelectorAll(".video-card").forEach((card, i) => {
+        card.classList.toggle("active", i === index);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    videos.forEach((video, index) => {
+      const card = document.createElement("div");
+      card.className = `video-card ${index === 0 ? "active" : ""}`;
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="badge">#${index + 1}</div>
+          <div class="video-title">${video.title}</div>
+        </div>
+        <div class="actions">
+          <button class="btn-play" onclick="playVideo(${index})">▶ تشغيل هنا</button>
+          <a class="btn-link" href="https://www.youtube.com/watch?v=${video.id}" target="_blank" rel="noopener noreferrer">
+            فتح في يوتيوب ↗
+          </a>
+        </div>
+      `;
+      listContainer.appendChild(card);
+    });
+  </script>
+</body>
+</html>
